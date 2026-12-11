@@ -678,6 +678,7 @@ var init_wedding_gift = function() {
                             },
                             onInitialize: function() {
                                 var instance = this;
+                                instance.$dropdown.addClass('wedding-gift-bank-dropdown');
         
                                 // disabled input
                                 instance.$control_input.attr('readonly', 'readonly');
@@ -692,6 +693,9 @@ var init_wedding_gift = function() {
                             }
                         });
 
+            // Render dropdown di luar form yang memakai overflow: hidden.
+            options.dropdownParent = 'body';
+
             // Generate Bank
             var selectize = init_selectize( el, options );
 
@@ -702,57 +706,6 @@ var init_wedding_gift = function() {
             // Trigger Select
             $(el).val(selectize.getValue()).trigger('change');
 
-            // Hadiah on Select
-            $('.selectize-control .selectize-input').on('click', function (e) {
-                e.stopPropagation(); // Hindari trigger klik di luar
-
-                const parent = $('.selectize-control');
-                const existingElement = parent.find('.selectize-control-cover');
-
-                // Hapus elemen jika sudah ada sebelumnya (biar tidak duplikasi)
-                if (existingElement.length) {
-                    existingElement.remove();
-                }
-
-                // Tambahkan elemen di dalam .selectize-control paling depan
-                parent.prepend('<div class="selectize-control-cover"></div>');
-
-                // Styling untuk memastikan elemen terlihat jelas
-                $('.selectize-control-cover').css({
-                    position: 'absolute',
-                    width: '100%',
-                    height: '100%',
-                    inset: '0',
-                    background: 'transparent',
-                    cursor: 'pointer',
-                    zIndex: '10',
-                });
-            });
-
-            // Event saat elemen diklik, elemen akan hilang
-            $(document).on('click', '.selectize-control-cover', function () {
-                $(this).remove();
-            });
-
-            // 🔥 Hook untuk mendeteksi perubahan display: none pada .selectize-dropdown
-            const dropdownEl = $('.selectize-dropdown')[0];
-
-            if (dropdownEl) {
-                const observer = new MutationObserver((mutations) => {
-                    mutations.forEach((mutation) => {
-                        if (mutation.attributeName === 'style') {
-                            const display = $(dropdownEl).css('display');
-
-                            if (display === 'none') {
-                                $('.selectize-control-cover').remove(); // Hapus cover saat dropdown tertutup
-                            }
-                        }
-                    });
-                });
-
-                // Observe perubahan atribut style pada dropdown
-                observer.observe(dropdownEl, { attributes: true, attributeFilter: ['style'] });
-            }
         }
 
     }

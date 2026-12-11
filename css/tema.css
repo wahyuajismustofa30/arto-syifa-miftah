@@ -4650,3 +4650,73 @@ section.cover .cover-bg::before{
     font-size: calc(var(--heading-size) - var(--fs-extra-6));
     line-height: normal;
 }
+
+/* Wedding Gift bank dropdown: rendered under body to avoid form overflow clipping. */
+.selectize-dropdown.wedding-gift-bank-dropdown {
+  padding: 0;
+  box-shadow: none;
+  overflow: hidden;
+  background-color: var(--button-background-primary) !important;
+  color: var(--button-text-primary);
+  border: none;
+  z-index: 99999;
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .select-bank__title {
+  color: var(--button-text-primary);
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .select-bank__credential {
+  font-size: calc(var(--body-text-size) - var(--fs-extra-3));
+  color: var(--button-text-primary);
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .item {
+  background-color: var(--button-background-primary) !important;
+  color: var(--button-text-primary) !important;
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .item:hover {
+  background-color: var(--button-background-secondary) !important;
+  color: var(--button-text-secondary) !important;
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .item:hover .select-bank__title,
+.selectize-dropdown.wedding-gift-bank-dropdown .item:hover .select-bank__credential {
+  color: var(--button-text-secondary);
+}
+
+
+/* Active state for the Wedding Gift bank selector and its highlighted option. */
+.wedding-gift-select-bank-wrap .selectize-input.focus,
+.wedding-gift-select-bank-wrap .selectize-input.dropdown-active {
+  background: var(--button-background-secondary) !important;
+  color: var(--button-text-secondary) !important;
+  border-color: var(--button-background-secondary) !important;
+  box-shadow: 0 0 0 2px rgba(var(--button-background-primary-rgb), 0.22);
+}
+.wedding-gift-select-bank-wrap .selectize-input.focus .select-bank__title,
+.wedding-gift-select-bank-wrap .selectize-input.dropdown-active .select-bank__title {
+  color: var(--button-text-secondary) !important;
+}
+.wedding-gift-select-bank-wrap .selectize-input.focus::after,
+.wedding-gift-select-bank-wrap .selectize-input.dropdown-active::after {
+  border-top-color: var(--button-text-secondary) !important;
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .active,
+.selectize-dropdown.wedding-gift-bank-dropdown .active:hover {
+  background: var(--button-background-secondary) !important;
+  color: var(--button-text-secondary) !important;
+}
+.selectize-dropdown.wedding-gift-bank-dropdown .active .select-bank__title,
+.selectize-dropdown.wedding-gift-bank-dropdown .active .select-bank__credential {
+  color: var(--button-text-secondary) !important;
+}
+
+/* Theme colors for Selectize highlighted and selected options. */
+.selectize-dropdown .selected,
+.selectize-dropdown .active {
+  background-color: var(--button-background-secondary) !important;
+  color: var(--button-text-secondary) !important;
+}
+.selectize-dropdown .selected .select-bank__title,
+.selectize-dropdown .selected .select-bank__credential,
+.selectize-dropdown .active .select-bank__title,
+.selectize-dropdown .active .select-bank__credential {
+  color: var(--button-text-secondary) !important;
+}
